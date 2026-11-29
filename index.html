@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Examination Grading System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">OG</div>
+      <div>
+        <p class="eyebrow">Student Assessment</p>
+        <h1>Online Examination</h1>
+      </div>
+    </header>
+
+    <section class="panel" id="welcome-screen">
+      <p class="eyebrow">Programming Fundamentals</p>
+      <h2>Ready to begin?</h2>
+      <p class="intro">
+        Answer five multiple-choice questions. Your score, percentage, and
+        grade will appear when you finish.
+      </p>
+
+      <form id="student-form">
+        <label for="student-name">Student name</label>
+        <input
+          id="student-name"
+          name="student-name"
+          type="text"
+          maxlength="80"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for="student-uid">Student UID</label>
+        <input
+          id="student-uid"
+          name="student-uid"
+          type="text"
+          maxlength="32"
+          placeholder="Enter your UID"
+          required
+        >
+
+        <button class="button button-primary" type="submit">Start exam</button>
+      </form>
+    </section>
+
+    <section class="panel hidden" id="quiz-screen" aria-live="polite">
+      <div class="quiz-topline">
+        <span id="question-counter">Question 1 of 5</span>
+        <span id="student-label"></span>
+      </div>
+
+      <div class="progress-track" aria-label="Exam progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <h2 id="question-text"></h2>
+      <div class="answer-list" id="answer-list"></div>
+
+      <p class="message" id="quiz-message" role="status"></p>
+
+      <div class="button-row">
+        <button class="button button-secondary" id="previous-button" type="button">
+          Previous
+        </button>
+        <button class="button button-primary" id="next-button" type="button">
+          Next question
+        </button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="result-screen" aria-live="polite">
+      <p class="eyebrow">Exam complete</p>
+      <h2>Your result</h2>
+
+      <div class="result-grade" id="result-grade">A</div>
+      <p class="result-summary" id="result-summary"></p>
+
+      <div class="result-details">
+        <div>
+          <span class="detail-label">Student</span>
+          <strong id="result-name"></strong>
+        </div>
+        <div>
+          <span class="detail-label">UID</span>
+          <strong id="result-uid"></strong>
+        </div>
+        <div>
+          <span class="detail-label">Score</span>
+          <strong id="result-score"></strong>
+        </div>
+        <div>
+          <span class="detail-label">Percentage</span>
+          <strong id="result-percentage"></strong>
+        </div>
+      </div>
+
+      <h3>Answer review</h3>
+      <ol class="review-list" id="review-list"></ol>
+
+      <button class="button button-primary" id="restart-button" type="button">
+        Start again
+      </button>
+    </section>
+
+    <footer>
+      <p>Online Examination Grading System</p>
+    </footer>
+  </main>
+</body>
+</html>
